@@ -1,16 +1,124 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>MR WHITE</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MR WHITE | Official Gaming Website</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1>WELCOME TO MR WHITE</h1>
-    <p>My official gaming website!</p>
+    <!-- LOADING SCREEN -->
+    <div id="loader">
+        <h1>MR WHITE</h1>
+        <p>ENTERING THE WORLD...</p>
+        <div class="loader-bar"><span></span></div>
+    </div>
 
-    <button onclick="showMessage()">CLICK ME</button>
+    <!-- PARTICLES -->
+    <div id="particles"></div>
+
+    <!-- NAVIGATION -->
+    <header>
+        <a href="#home" class="logo">MR <span>WHITE</span></a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#games">Games</a>
+            <a href="#youtube">YouTube</a>
+        </nav>
+    </header>
+
+    <!-- HOME -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="online">● ONLINE</div>
+            <p class="small-title">WELCOME TO MY WORLD</p>
+            <h1>MR <span>WHITE</span></h1>
+            <h2>GAMING. CREATIVITY. ADVENTURE.</h2>
+            <p class="description">
+                Explore my gaming universe, discover my favourite
+                games and join the adventure!
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#games" class="btn primary">EXPLORE GAMES</a>
+                <a href="https://www.youtube.com/@mr_white78"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn secondary">MY YOUTUBE</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+        <p class="small-title">GET TO KNOW ME</p>
+        <h2>ABOUT <span>MR WHITE</span></h2>
+
+        <div class="about-card">
+            <h3>Welcome to my gaming universe!</h3>
+            <p>
+                I'm MR WHITE. This is my official website where
+                gaming, creativity and adventure come together.
+                Explore my favourite games and stay connected
+                with my YouTube channel.
+            </p>
+        </div>
+    </section>
+
+    <!-- GAMES -->
+    <section id="games" class="section">
+        <p class="small-title">ENTER THE GAME WORLD</p>
+        <h2>MY <span>GAMES</span></h2>
+
+        <div class="game-container">
+
+            <div class="game-card">
+                <img
+                  src="https://cdn.simpleicons.org/roblox/FFFFFF"
+                  alt="Roblox logo">
+                <h3>ROBLOX</h3>
+                <p>Explore, create and play amazing adventures.</p>
+                <a href="https://www.roblox.com/"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn primary">EXPLORE ROBLOX</a>
+            </div>
+
+            <div class="game-card">
+                <img
+                  src="https://cdn.simpleicons.org/minecraft/FFFFFF"
+                  alt="Minecraft logo">
+                <h3>MINECRAFT</h3>
+                <p>Build, explore and survive in a blocky world.</p>
+                <a href="https://www.minecraft.net/"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn primary">EXPLORE MINECRAFT</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- YOUTUBE -->
+    <section id="youtube" class="section youtube-section">
+        <p class="small-title">SUBSCRIBE AND JOIN THE ADVENTURE</p>
+        <h2>MY <span>YOUTUBE</span></h2>
+        <p>Watch my gaming content on my official channel!</p>
+
+        <a href="https://www.youtube.com/@mr_white78"
+           target="_blank" rel="noopener noreferrer"
+           class="btn youtube-btn">
+            ▶ VISIT MY YOUTUBE CHANNEL
+        </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h2>MR <span>WHITE</span></h2>
+        <p>© 2026 MR WHITE. All rights reserved.</p>
+        <a href="#home">BACK TO TOP ↑</a>
+    </footer>
 
     <script src="script.js"></script>
 </body>
