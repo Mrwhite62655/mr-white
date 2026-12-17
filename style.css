@@ -1,21 +1,384 @@
 
-body {
-    background-color: #101020;
-    color: white;
-    text-align: center;
-    font-family: Arial;
-    padding-top: 100px;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
-h1 {
+body {
+    background: #090914;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* LOADING SCREEN */
+#loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #090914;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#loader h1 {
+    font-size: 55px;
+    color: cyan;
+    letter-spacing: 5px;
+    animation: pulse 1s infinite alternate;
+}
+
+#loader p {
+    margin-top: 15px;
+    letter-spacing: 4px;
+}
+
+.loader-bar {
+    width: 180px;
+    height: 4px;
+    background: #25253c;
+    margin-top: 25px;
+    overflow: hidden;
+}
+
+.loader-bar span {
+    display: block;
+    width: 40%;
+    height: 100%;
+    background: cyan;
+    animation: loading 1.2s infinite;
+}
+
+#loader.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+@keyframes loading {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(250%); }
+}
+
+@keyframes pulse {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+}
+
+/* PARTICLES */
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    bottom: -20px;
+    width: 4px;
+    height: 4px;
+    background: cyan;
+    border-radius: 50%;
+    box-shadow: 0 0 12px cyan;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* NAVIGATION */
+header {
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+    background: rgba(9, 9, 20, 0.8);
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+span {
     color: cyan;
 }
 
-button {
-    background-color: blue;
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
     color: white;
-    padding: 15px 30px;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: cyan;
+}
+
+/* HERO */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 20px 70px;
+    position: relative;
+    z-index: 1;
+    background: radial-gradient(ellipse at center, #17203b 0%, #090914 70%);
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.online {
+    display: inline-block;
+    color: #53ff9d;
+    border: 1px solid #53ff9d;
+    border-radius: 30px;
+    padding: 8px 18px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.small-title {
+    color: cyan;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 10vw, 100px);
+    letter-spacing: 6px;
+    text-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+}
+
+.hero h2 {
+    font-size: 20px;
+    margin-top: 15px;
+    letter-spacing: 3px;
+}
+
+.description {
+    color: #b9b9ca;
+    line-height: 1.8;
+    margin: 25px auto;
+    max-width: 550px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* BUTTONS */
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.primary {
+    color: #090914;
+    background: cyan;
+}
+
+.secondary {
+    color: white;
+    border: 1px solid cyan;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+}
+
+/* SECTIONS */
+.section {
+    min-height: 65vh;
+    padding: 110px 8%;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    background: rgba(9, 9, 20, 0.88);
+}
+
+.section h2 {
+    font-size: 38px;
+    margin-bottom: 40px;
+}
+
+/* ABOUT */
+.about-card {
+    max-width: 750px;
+    margin: auto;
+    padding: 40px;
+    background: #141426;
+    border: 1px solid #30304b;
+    border-radius: 15px;
+}
+
+.about-card h3 {
+    color: cyan;
+    margin-bottom: 20px;
+}
+
+.about-card p {
+    color: #c5c5d3;
+    line-height: 1.9;
+}
+
+/* GAMES */
+.game-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.game-card {
+    width: 300px;
+    padding: 35px 25px;
+    background: #141426;
+    border: 1px solid #30304b;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.game-card:hover {
+    transform: translateY(-10px);
+    border-color: cyan;
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.12);
+}
+
+.game-card img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.game-card h3 {
+    margin-bottom: 15px;
+    font-size: 23px;
+}
+
+.game-card p {
+    color: #b9b9ca;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* YOUTUBE */
+.youtube-section {
+    min-height: 55vh;
+    background: radial-gradient(ellipse, #211323, #090914);
+}
+
+.youtube-section p:not(.small-title) {
+    color: #c5c5d3;
+    margin-bottom: 30px;
+}
+
+.youtube-btn {
+    background: #ff2638;
+    color: white;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 45px 20px;
+    background: #06060d;
+    position: relative;
+    z-index: 1;
+}
+
+footer h2 {
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #88889a;
+    margin-bottom: 15px;
+}
+
+footer a {
+    color: cyan;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+    header {
+        height: auto;
+        min-height: 75px;
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero h2 {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .section {
+        padding: 85px 6%;
+    }
+
+    .section h2 {
+        font-size: 30px;
+    }
+
+    .about-card {
+        padding: 25px;
+    }
+
+    .game-card {
+        width: 100%;
+        max-width: 330px;
+    }
 }
