@@ -1,0 +1,21 @@
+
+body {
+    background-color: #101020;
+    color: white;
+    text-align: center;
+    font-family: Arial;
+    padding-top: 100px;
+}
+
+h1 {
+    color: cyan;
+}
+
+button {
+    background-color: blue;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}

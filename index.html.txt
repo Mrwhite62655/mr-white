@@ -1,0 +1,17 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MR WHITE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>WELCOME TO MR WHITE</h1>
+    <p>My official gaming website!</p>
+
+    <button onclick="showMessage()">CLICK ME</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
